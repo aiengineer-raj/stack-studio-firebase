@@ -24,22 +24,6 @@
       ]
     },
     {
-      "public": "workboard/public",
-      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-      "rewrites": [
-        { "source": "/api/**", "function": { "functionId": "workboardApi", "region": "asia-south1" } }
-      ],
-      "headers": [
-        { "source": "**", "headers": [
-          { "key": "X-Content-Type-Options", "value": "nosniff" },
-          { "key": "Referrer-Policy", "value": "no-referrer" },
-          { "key": "X-Frame-Options", "value": "DENY" },
-          { "key": "Cache-Control", "value": "no-store" }
-        ] }
-      ],
-      "site": "veplworks-workboard-edb56"
-    },
-    {
       "site": "veplworks-plan",
       "public": "plan/public",
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
@@ -61,12 +45,10 @@
     }
   ],
   "firestore": [
-    { "rules": "firestore.rules", "indexes": "firestore.indexes.json", "database": "(default)" },
-    { "database": "vepl-workboard", "rules": "workboard/firestore.rules" }
+    { "rules": "firestore.rules", "indexes": "firestore.indexes.json", "database": "(default)" }
   ],
   "functions": [
     { "source": "functions", "runtime": "nodejs20" },
-    { "source": "workboard/functions", "codebase": "vepl-workboard", "runtime": "nodejs22" },
     { "source": "engine-proxy", "codebase": "engine", "runtime": "nodejs22" },
     { "source": "plan/functions", "codebase": "vepl-plan", "runtime": "nodejs22" }
   ]
